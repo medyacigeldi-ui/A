@@ -378,7 +378,13 @@ async def get_channels(current_user: dict = Depends(get_current_user)):
     
     channels = list(channels_collection.find({}))
     for channel in channels:
-        channel["id"] = channel.pop("_id")
+        # Convert ObjectId to string if needed
+        if "_id" in channel:
+            channel["id"] = str(channel.pop("_id"))
+        # Ensure all fields are JSON serializable
+        for key, value in channel.items():
+            if hasattr(value, '__dict__') or str(type(value)).startswith('<'):
+                channel[key] = str(value)
     
     return channels
 
