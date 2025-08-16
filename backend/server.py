@@ -81,8 +81,8 @@ class UserLogin(BaseModel):
     password: str
 
 class SubscriptionCreate(BaseModel):
-    plan_type: str = Field(..., regex="^(3|6|12)_month$")
-    payment_method: str = Field(..., regex="^(paytr|bank_transfer)$")
+    plan_type: str = Field(..., pattern="^(3|6|12)_month$")
+    payment_method: str = Field(..., pattern="^(paytr|bank_transfer)$")
 
 class Channel(BaseModel):
     id: str
